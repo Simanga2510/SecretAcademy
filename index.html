@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secret Academy Salon</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #f4f4f4;
+        padding: 15px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 750px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        text-align: center;
+        background: linear-gradient(135deg, #d63384, #8e44ad);
+        color: white;
+        padding: 18px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        font-size: 32px;
+        letter-spacing: 1px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      }
+
+      .customer-number-box {
+        background: #d63384;
+        color: white;
+        padding: 12px;
+        border-radius: 10px;
+        text-align: center;
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+
+      .date-box {
+        background: #f8f9fa;
+        padding: 12px;
+        border-radius: 10px;
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      .input-group {
+        margin-bottom: 15px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: bold;
+        font-size: 15px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 14px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        outline: none;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: #d63384;
+      }
+
+      .service-box {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 12px;
+        align-items: center;
+      }
+
+      .service-box select {
+        flex: 2;
+      }
+
+      .service-box input {
+        flex: 1;
+        background: #f8f9fa;
+      }
+
+      button {
+        border: none;
+        padding: 14px 18px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+        font-size: 15px;
+      }
+
+      button:hover {
+        opacity: 0.9;
+      }
+
+      .add-btn {
+        background: #198754;
+        color: white;
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      .remove-btn {
+        background: #dc3545;
+        color: white;
+        min-width: 50px;
+      }
+
+      .submit-btn {
+        background: linear-gradient(135deg, #d63384, #8e44ad);
+        color: white;
+        width: 100%;
+        font-size: 18px;
+        margin-top: 20px;
+      }
+
+      .total-box {
+        background: #f8f9fa;
+        padding: 18px;
+        border-radius: 12px;
+        margin-top: 20px;
+        text-align: center;
+        font-size: 26px;
+        font-weight: bold;
+        color: #198754;
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 20px;
+        color: gray;
+        font-size: 14px;
+      }
+
+      /* MOBILE RESPONSIVE */
+
+      @media (max-width: 768px) {
+        body {
+          padding: 10px;
+        }
+
+        .container {
+          padding: 15px;
+          border-radius: 12px;
+        }
+
+        h1 {
+          font-size: 24px;
+          padding: 15px;
+        }
+
+        .date-box,
+        .customer-number-box {
+          font-size: 15px;
+          padding: 10px;
+        }
+
+        .service-box {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .service-box select,
+        .service-box input,
+        .remove-btn {
+          width: 100%;
+        }
+
+        .remove-btn {
+          margin-top: 5px;
+        }
+
+        .submit-btn,
+        .add-btn {
+          font-size: 16px;
+          padding: 15px;
+        }
+
+        .total-box {
+          font-size: 22px;
+          padding: 15px;
+        }
+
+        input,
+        select {
+          font-size: 15px;
+          padding: 13px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Secret Academy Salon</h1>
+
+      <div class="date-box">
+        Date:
+        <span id="currentDate"></span>
+      </div>
+
+      <div class="customer-number-box">
+        Customer Number:
+        <span id="customerNumber"></span>
+      </div>
+
+      <div class="input-group">
+        <label>Customer Name</label>
+        <input
+          type="text"
+          id="customerName"
+          placeholder="Enter customer name"
+        />
+      </div>
+
+      <div class="input-group">
+        <label>Phone Number</label>
+        <input type="text" id="phone" placeholder="Optional" />
+      </div>
+
+      <div class="input-group">
+        <label>Stylist Name</label>
+        <input type="text" id="stylist" placeholder="Enter stylist name" />
+      </div>
+
+      <hr style="margin: 20px 0" />
+
+      <h3 style="margin-bottom: 15px">Services Done</h3>
+
+      <div id="servicesContainer">
+        <div class="service-box">
+          <select class="service-select" onchange="updatePrice(this)">
+            <option value="">Select Service</option>
+
+            <option value="150">Wash & Blow Dry - E150</option>
+            <option value="250">Cornrows - E250</option>
+            <option value="450">Knotless Braids - E450</option>
+            <option value="300">Gel Hairstyle - E300</option>
+            <option value="500">Wig Installation - E500</option>
+            <option value="350">Ponytail - E350</option>
+            <option value="400">Makeup - E400</option>
+            <option value="200">Nails - E200</option>
+            <option value="250">Pedicure - E250</option>
+            <option value="180">Manicure - E180</option>
+            <option value="600">Dreadlocks Retwist - E600</option>
+            <option value="350">Hair Treatment - E350</option>
+            <option value="700">Full Wig Customization - E700</option>
+            <option value="450">Bridal Makeup - E450</option>
+            <option value="550">Boho Braids - E550</option>
+          </select>
+
+          <input
+            type="text"
+            class="service-price"
+            placeholder="Price"
+            readonly
+          />
+
+          <button class="remove-btn" onclick="removeService(this)">X</button>
+        </div>
+      </div>
+
+      <button class="add-btn" onclick="addService()">
+        + Add Another Service
+      </button>
+
+      <div class="total-box">Total: E<span id="total">0</span></div>
+
+      <button class="submit-btn" onclick="sendWhatsApp()">Send</button>
+
+      <div class="footer">Salon Walk-In Management System</div>
+    </div>
+
+    <script>
+      // GENERATE CUSTOMER NUMBER
+
+      generateCustomerNumber();
+
+      function generateCustomerNumber() {
+        let currentNumber = localStorage.getItem("customerNumber");
+
+        if (currentNumber == null) {
+          currentNumber = 1;
+        } else {
+          currentNumber = parseInt(currentNumber) + 1;
+        }
+
+        localStorage.setItem("customerNumber", currentNumber);
+
+        let formattedNumber = "CUST-" + String(currentNumber).padStart(3, "0");
+
+        document.getElementById("customerNumber").innerText = formattedNumber;
+      }
+
+      // ADD SERVICE
+
+      function addService() {
+        let container = document.getElementById("servicesContainer");
+
+        let div = document.createElement("div");
+
+        div.classList.add("service-box");
+
+        div.innerHTML = `
+
+        <select class="service-select"
+          onchange="updatePrice(this)">
+
+          <option value="">
+            Select Service
+          </option>
+
+          <option value="150">
+            Wash & Blow Dry - E150
+          </option>
+
+          <option value="250">
+            Cornrows - E250
+          </option>
+
+          <option value="450">
+            Knotless Braids - E450
+          </option>
+
+          <option value="300">
+            Gel Hairstyle - E300
+          </option>
+
+          <option value="500">
+            Wig Installation - E500
+          </option>
+
+          <option value="350">
+            Ponytail - E350
+          </option>
+
+          <option value="400">
+            Makeup - E400
+          </option>
+
+          <option value="200">
+            Nails - E200
+          </option>
+
+          <option value="250">
+            Pedicure - E250
+          </option>
+
+          <option value="180">
+            Manicure - E180
+          </option>
+
+          <option value="600">
+            Dreadlocks Retwist - E600
+          </option>
+
+          <option value="350">
+            Hair Treatment - E350
+          </option>
+
+          <option value="700">
+            Full Wig Customization - E700
+          </option>
+
+          <option value="450">
+            Bridal Makeup - E450
+          </option>
+
+          <option value="550">
+            Boho Braids - E550
+          </option>
+
+        </select>
+
+        <input
+          type="text"
+          class="service-price"
+          placeholder="Price"
+          readonly
+        >
+
+        <button
+          class="remove-btn"
+          onclick="removeService(this)"
+        >
+          X
+        </button>
+
+      `;
+
+        container.appendChild(div);
+      }
+
+      // UPDATE PRICE
+
+      function updatePrice(selectElement) {
+        let priceInput =
+          selectElement.parentElement.querySelector(".service-price");
+
+        priceInput.value = selectElement.value;
+
+        calculateTotal();
+      }
+
+      // REMOVE SERVICE
+
+      function removeService(button) {
+        button.parentElement.remove();
+
+        calculateTotal();
+      }
+
+      // CALCULATE TOTAL
+
+      function calculateTotal() {
+        let prices = document.querySelectorAll(".service-price");
+
+        let total = 0;
+
+        prices.forEach((price) => {
+          total += Number(price.value) || 0;
+        });
+
+        document.getElementById("total").innerText = total;
+      }
+
+      displayCurrentDate();
+
+      function displayCurrentDate() {
+        let today = new Date();
+
+        let options = {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        };
+
+        let formattedDate = today.toLocaleDateString("en-US", options);
+
+        document.getElementById("currentDate").innerText = formattedDate;
+      }
+
+      // SEND TO WHATSAPP
+
+      function sendWhatsApp() {
+        let customerNumber =
+          document.getElementById("customerNumber").innerText;
+
+        let currentDate = document.getElementById("currentDate").innerText;
+
+        let currentTime = new Date().toLocaleTimeString();
+
+        let customerName = document.getElementById("customerName").value;
+
+        let phone = document.getElementById("phone").value;
+
+        let stylist = document.getElementById("stylist").value;
+
+        let selects = document.querySelectorAll(".service-select");
+
+        let prices = document.querySelectorAll(".service-price");
+
+        let total = document.getElementById("total").innerText;
+
+        let message = "";
+
+        message += "NEW SALON RECORD\n\n";
+
+        message += "Customer No: " + customerNumber + "\n";
+
+        message += "Date: " + currentDate + "\n";
+
+        message += "Time: " + currentTime + "\n\n";
+
+        message += "Customer: " + customerName + "\n";
+
+        message += "Phone: " + phone + "\n";
+
+        message += "Stylist: " + stylist + "\n\n";
+
+        message += "SERVICES DONE\n";
+
+        for (let i = 0; i < selects.length; i++) {
+          let serviceText = selects[i].options[selects[i].selectedIndex].text;
+
+          let price = prices[i].value;
+
+          if (price !== "") {
+            message += "- " + serviceText + "\n";
+          }
+        }
+
+        message += "\nTOTAL: E" + total;
+
+        // YOUR WHATSAPP NUMBER
+
+        let whatsappNumber = "26876397079";
+
+        let url =
+          "https://wa.me/" +
+          whatsappNumber +
+          "?text=" +
+          encodeURIComponent(message);
+
+        window.open(url, "_blank");
+
+        // RESET FORM
+
+        document.getElementById("customerName").value = "";
+
+        document.getElementById("phone").value = "";
+
+        document.getElementById("stylist").value = "";
+
+        document.getElementById("servicesContainer").innerHTML = "";
+
+        addService();
+
+        document.getElementById("total").innerText = "0";
+
+        // GENERATE NEW CUSTOMER NUMBER
+
+        generateCustomerNumber();
+      }
+    </script>
+  </body>
+</html>
